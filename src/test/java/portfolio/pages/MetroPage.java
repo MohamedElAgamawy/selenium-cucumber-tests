@@ -23,6 +23,6 @@ public class MetroPage extends Page {
     }
 
     public List<String> steps() {
-        return driver.findElements(By.cssSelector(".leg h3, .leg p")).stream().map(WebElement::getText).toList();
+        return driver.findElements(By.cssSelector(".leg h2, .leg p")).stream().map(WebElement::getText).toList();
     }
 }
