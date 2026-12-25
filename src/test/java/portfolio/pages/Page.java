@@ -2,6 +2,7 @@ package portfolio.pages;
 
 import java.time.Duration;
 import org.openqa.selenium.By;
+import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -32,6 +33,16 @@ abstract class Page {
 
     protected void waitUntilVisible(String css) {
         new WebDriverWait(driver, Duration.ofSeconds(90)).until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector(css)));
+    }
+
+    /** Pages built with React redraw after a click, so this waits for the text to appear. */
+    protected void waitForText(String css, String text) {
+        new WebDriverWait(driver, Duration.ofSeconds(10)).until(ExpectedConditions.textToBePresentInElementLocated(By.cssSelector(css), text));
+    }
+
+    /** Replaces what is in a field. React ignores clear(), so this selects the text and types over it. */
+    protected void retype(String css, String text) {
+        find(css).sendKeys(Keys.chord(Keys.CONTROL, "a"), text);
     }
 
     protected void clickButton(String name) {

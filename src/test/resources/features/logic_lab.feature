@@ -21,3 +21,12 @@ Feature: Build a circuit in the logic lab
       | 1 | 0 | 1        | 1     | 0   |
       | 1 | 1 | 0        | 1     | 0   |
       | 1 | 1 | 1        | 1     | 1   |
+
+  Scenario: A latch remembers after its switch goes off
+    Given the logic lab shows the "SR latch" example
+    When I switch on "Set"
+    Then "Q" is 1
+    When I switch off "Set"
+    Then "Q" is 1
+    When I switch on "Reset"
+    Then "Q" is 0

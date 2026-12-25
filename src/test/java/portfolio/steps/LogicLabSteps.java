@@ -27,6 +27,11 @@ public class LogicLabSteps {
         page.switchOn(input);
     }
 
+    @When("I switch off {string}")
+    public void switchOff(String input) {
+        page.switchOff(input);
+    }
+
     @Then("{string} is {int}")
     public void output(String name, int value) {
         assertEquals(page.output(name), String.valueOf(value));

@@ -1,12 +1,14 @@
 # Browser tests with Java, Selenium and Cucumber
 
-25 scenarios that open [my portfolio projects](https://mohamedelagamawy.github.io) in Chrome and use them like a visitor would. [See the latest report](https://mohamedelagamawy.github.io/demos/test-report/).
+44 scenarios that open [my portfolio projects](https://mohamedelagamawy.github.io) in Chrome and use them like a visitor would. [See the latest report](https://mohamedelagamawy.github.io/demos/test-report/).
 
 ```gherkin
-Scenario: A trip with one change
-  When I search from "Maadi" to "Kit Kat"
-  Then the trip takes "12 stops, 1 change"
-  And I am told "Change to Line 3"
+Scenario: A new ticket opens the door once
+  When I sell a ticket to "Nadia Sample"
+  And I check that ticket at the door
+  Then the door says "Nadia Sample can go in"
+  When I check that ticket at the door
+  Then the door says "has already been used"
 ```
 
 ## Run the tests

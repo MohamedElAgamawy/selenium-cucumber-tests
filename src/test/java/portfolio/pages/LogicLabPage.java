@@ -20,6 +20,10 @@ public class LogicLabPage extends Page {
         find(".gate[aria-label='" + input + ", 0']").click();
     }
 
+    public void switchOff(String input) {
+        find(".gate[aria-label='" + input + ", 1']").click();
+    }
+
     public String output(String name) {
         return find(".gate[aria-label^='" + name + ",']").getDomAttribute("aria-label").replaceAll(".*, ", "");
     }
